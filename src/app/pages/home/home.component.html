@@ -1,0 +1,229 @@
+<app-social-links></app-social-links>
+<!-- Hero Section with Rotating Services -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="rotating-services-container">
+        <div class="company-logo">
+          <!-- <i class="fas fa-code logo-icon"></i> -->
+          <h1 class="company-name">Finspire</h1>
+          <p class="company-tagline">Software Solutions</p>
+        </div>
+        
+        <div class="services-wrapper" #servicesWrapper>
+          <div class="service" *ngFor="let service of services" (click)="navigate(service.link)"
+              (mouseenter)="hoveredService = service" (mouseleave)="hoveredService = null"
+              [class.hovered]="hoveredService === service" tabindex="0" role="button"
+              [attr.aria-label]="service.ariaLabel">
+              <div class="service-icon">
+                <i [class]="service.icon"></i>
+              </div>
+              <span class="service-name">{{ service.name }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-text">
+        <h2 class="hero-title">Transforming Ideas into Digital Reality</h2>
+        <p class="hero-description">
+          We are a leading software solutions company specializing in cutting-edge technology 
+          and innovative digital experiences that drive business growth.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/services" class="btn btn-primary">Explore Services</a>
+          <a routerLink="/contact-us" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+      </div>
+      </div>
+  <app-grid></app-grid>
+</section>
+<!-- Featured Work Section -->
+<section class="section services-preview">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">Comprehensive solutions for your digital transformation</p>
+    
+    <div class="services-modern-grid">
+      <div class="service-modern-card" *ngFor="let service of services">
+        <div class="service-card-left">
+          <div class="service-icon-circle">
+            <i [class]="service.icon"></i>
+          </div>
+        </div>
+        <div class="service-card-right">
+          <h3 class="service-card-title">{{service.name}}</h3>
+          <p class="service-card-description">Professional {{service.name.toLowerCase()}} services tailored to your needs</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section-action">
+      <a routerLink="/services" class="btn btn-primary">View All Services</a>
+    </div>
+  </div>
+  
+</section>
+<!-- Clients Logo Slider Section -->
+<section class="section clients-slider">
+  <div class="container clients-slider-container">
+    <h2 class="section-title2">Trusted By</h2>
+    <p class="section-subtitle">Leading businesses and organizations</p>
+    
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="client-logo" *ngFor="let client of clients">
+          <img [src]="client.logo" [alt]="client.name" />
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="client-logo" *ngFor="let client of clients">
+          <img [src]="client.logo" [alt]="client.name" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Works Preview Section -->
+<!-- <section class="section section-dark works-preview">
+  <div class="container">
+    <h2 class="section-title">Our Recent Works</h2>
+    <p class="section-subtitle">Showcasing our latest projects and achievements</p>
+    
+    <div class="works-grid">
+      <div class="work-card" *ngFor="let work of works">
+        <div class="work-image">
+          <div class="work-placeholder">
+            <img [src]="work.image" [alt]="work.title">
+          </div>
+        </div>
+        <div class="work-content">
+          <h3 class="work-title">{{work.title}}</h3>
+          <span class="work-category">{{work.category}}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="section-action">
+      <a routerLink="/our-works" class="btn btn-primary">View All Works</a>
+    </div>
+  </div>
+</section> -->
+<!-- Recent Works Section -->
+<section class="section-recent-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="title-group">
+        <h2 class="section-title">Recent Case Studies</h2>
+      </div>
+      <p class="section-subtitle">
+        Explore our latest projects where innovative design meets strategic thinking to deliver exceptional results.
+      </p>
+    </div>
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="loading-grid">
+        <div class="loading-card" *ngFor="let item of [1,2,3,4]">
+          <div class="loading-image shimmer"></div>
+          <div class="loading-content">
+            <div class="shimmer title-shimmer"></div>
+            <div class="shimmer text-shimmer"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Works Grid -->
+    <div class="works-preview-grid" *ngIf="!isLoading">
+      <div 
+        class="preview-card" 
+        *ngFor="let work of recentWorks"
+        (click)="navigateToWorks(work.id)"
+        [attr.data-category]="work.category">
+        <div class="preview-card-inner">
+          <div class="preview-image">
+            <div class="image-wrapper">
+              <img 
+                [src]="work.image" 
+                [alt]="work.title"
+                [attr.loading]="work.id === recentWorks[0].id ? 'eager' : 'lazy'"
+              >
+              <div class="image-overlay">
+                <button class="quick-view-btn" aria-label="View project details">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z" stroke="white" stroke-width="2"/>
+                    <path d="M2 12C3.60014 7.90299 7.33603 5 12 5C16.664 5 20.3999 7.90299 22 12C20.3999 16.097 16.664 19 12 19C7.33603 19 3.60014 16.097 2 12Z" stroke="white" stroke-width="2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="preview-content">
+            <div class="preview-header">
+              <span class="work-category">{{work.category}}</span>
+              <span class="work-year">{{work.year}}</span>
+            </div>
+            
+            <h3 class="work-title">{{work.title}}</h3>
+            <p class="work-excerpt">{{work.excerpt}}</p>
+            
+            <div class="work-meta">
+              <span class="work-client">{{work.client}}</span>
+              <span class="work-tags">{{getWorkTags(work.tags)}}</span>
+            </div>
+            
+            <div class="preview-action">
+              <button class="btn-preview" (click)="navigateToWorks(work.id); $event.stopPropagation()">
+                View Case Study
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-action">
+      <a routerLink="/works" class="btn btn-primary">View All Works</a>
+    </div>
+  </div>
+</section>
+<!-- About Preview Section -->
+<section class="section about-preview">
+  <div class="container">
+    <div class="about-content">
+      <div class="about-text">
+        <h2 class="about-section-title">About Finspire</h2>
+        <p class="about-description">
+          With years of experience in software development, we have established ourselves as a trusted 
+          partner for businesses looking to leverage technology for growth. Our team of experts is 
+          passionate about creating innovative solutions that make a difference.
+        </p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <h3 class="stat-number">5+</h3>
+            <p class="stat-label">Projects Completed</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">5+</h3>
+            <p class="stat-label">Happy Clients</p>
+          </div>
+          <div class="stat-item">
+            <h3 class="stat-number">2+</h3>
+            <p class="stat-label">Years Experience</p>
+          </div>
+        </div>
+        <a routerLink="/about-us" class="btn btn-primary">Learn More</a>
+      </div>
+      <div class="about-visual">
+        <img src="https://res.cloudinary.com/dc7gkgjja/image/upload/v1766858209/people-with-laptops-office_vxrp0o.jpg" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+<app-blog
+ [limitProducts]="3" 
+ [showFilters]="false" 
+ [showViewAll]="true"
+ [showHero]="false">
+</app-blog>
